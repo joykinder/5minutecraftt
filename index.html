@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5 Minute Craft - Links</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffd6e8 0%, #c8e6ff 50%, #fff5ba 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating emojis background */
+        .emoji {
+            position: absolute;
+            font-size: 30px;
+            opacity: 0.6;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .emoji:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .emoji:nth-child(2) { top: 20%; right: 15%; animation-delay: 1s; }
+        .emoji:nth-child(3) { top: 60%; left: 5%; animation-delay: 2s; }
+        .emoji:nth-child(4) { bottom: 15%; right: 10%; animation-delay: 1.5s; }
+        .emoji:nth-child(5) { top: 40%; right: 5%; animation-delay: 0.5s; }
+        .emoji:nth-child(6) { bottom: 25%; left: 15%; animation-delay: 2.5s; }
+        .emoji:nth-child(7) { top: 70%; right: 20%; animation-delay: 3s; }
+        .emoji:nth-child(8) { top: 30%; left: 20%; animation-delay: 1.8s; }
+
+        .container {
+            max-width: 480px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Profile Picture */
+        .profile-pic {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #ffecd2 100%);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.3);
+            border: 5px solid white;
+            position: relative;
+        }
+
+        .center-icon {
+            font-size: 50px;
+            z-index: 2;
+        }
+
+        .craft-icon {
+            position: absolute;
+            font-size: 24px;
+            animation: orbit 8s infinite ease-in-out;
+        }
+
+        /* Positioning icons around the center */
+        .craft-icon:nth-child(2) {
+            top: 5%;
+            left: 50%;
+            transform: translateX(-50%);
+            animation-delay: 0s;
+        }
+
+        .craft-icon:nth-child(3) {
+            top: 15%;
+            right: 10%;
+            animation-delay: 1s;
+        }
+
+        .craft-icon:nth-child(4) {
+            top: 40%;
+            right: 0%;
+            animation-delay: 2s;
+        }
+
+        .craft-icon:nth-child(5) {
+            bottom: 15%;
+            right: 10%;
+            animation-delay: 3s;
+        }
+
+        .craft-icon:nth-child(6) {
+            bottom: 5%;
+            left: 50%;
+            transform: translateX(-50%);
+            animation-delay: 4s;
+        }
+
+        .craft-icon:nth-child(7) {
+            bottom: 15%;
+            left: 10%;
+            animation-delay: 5s;
+        }
+
+        .craft-icon:nth-child(8) {
+            top: 40%;
+            left: 0%;
+            animation-delay: 6s;
+        }
+
+        .craft-icon:nth-child(9) {
+            top: 15%;
+            left: 10%;
+            animation-delay: 7s;
+        }
+
+        @keyframes orbit {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-8px) scale(1.15); }
+        }
+
+        .title {
+            text-align: center;
+            color: #ff6b9d;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(255, 107, 157, 0.2);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .link-button {
+            display: block;
+            width: 100%;
+            padding: 18px 25px;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .link-button:before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .link-button:hover:before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .link-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .link-button span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .link-button.youtube {
+            background: linear-gradient(135deg, #ffb3ba 0%, #ffc9ce 100%);
+            box-shadow: 0 5px 15px rgba(255, 179, 186, 0.4);
+        }
+
+        .link-button.instagram {
+            background: linear-gradient(135deg, #ffccf9 0%, #ffc6f0 50%, #f5d0fe 100%);
+            box-shadow: 0 5px 15px rgba(255, 204, 249, 0.4);
+        }
+
+        .link-button.tiktok {
+            background: linear-gradient(135deg, #bae1ff 0%, #d4f1f4 100%);
+            box-shadow: 0 5px 15px rgba(186, 225, 255, 0.4);
+        }
+
+        .link-button.facebook {
+            background: linear-gradient(135deg, #b4d7ff 0%, #c8e4ff 100%);
+            box-shadow: 0 5px 15px rgba(180, 215, 255, 0.4);
+        }
+
+        .link-button.website {
+            background: linear-gradient(135deg, #c1ffc3 0%, #d4ffd4 100%);
+            box-shadow: 0 5px 15px rgba(193, 255, 195, 0.4);
+        }
+
+        .icon {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #999;
+            font-size: 12px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            .title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating emojis -->
+    <div class="emoji">🎨</div>
+    <div class="emoji">✂️</div>
+    <div class="emoji">🖍️</div>
+    <div class="emoji">🎭</div>
+    <div class="emoji">✨</div>
+    <div class="emoji">🌈</div>
+    <div class="emoji">💝</div>
+    <div class="emoji">🎀</div>
+
+    <div class="container">
+        <!-- Profile Picture dengan ikon di tengah dan yang lain mengelilingi -->
+        <div class="profile-pic">
+            <span class="center-icon">🎨</span>
+            <span class="craft-icon">🕯️</span>
+            <span class="craft-icon">📿</span>
+            <span class="craft-icon">✂️</span>
+            <span class="craft-icon">🎀</span>
+            <span class="craft-icon">🌸</span>
+            <span class="craft-icon">💝</span>
+            <span class="craft-icon">🦋</span>
+            <span class="craft-icon">✨</span>
+        </div>
+
+        <h1 class="title">✨ 5 Minute Craft ✨</h1>
+        <p class="subtitle">Kreativitas mudah & cepat dalam 5 menit!</p>
+
+        <!-- Links ke akun resmi 5 Minute Craft -->
+        <a href="https://www.youtube.com/@5MinuteCraftsYouTube" target="_blank" class="link-button youtube">
+            <span><span class="icon">▶️</span> YouTube - 5-Minute Crafts</span>
+        </a>
+
+        <a href="https://www.instagram.com/5.min.crafts/" target="_blank" class="link-button instagram">
+            <span><span class="icon">📷</span> Instagram - @5.min.crafts</span>
+        </a>
+
+        <a href="https://www.tiktok.com/@5.min.crafts" target="_blank" class="link-button tiktok">
+            <span><span class="icon">🎵</span> TikTok - @5.min.crafts</span>
+        </a>
+
+        <a href="https://www.facebook.com/5MinuteCrafts/" target="_blank" class="link-button facebook">
+            <span><span class="icon">👍</span> Facebook - 5-Minute Crafts</span>
+        </a>
+
+        <a href="https://www.5minutecrafts.site/" target="_blank" class="link-button website">
+            <span><span class="icon">🌐</span> Official Website</span>
+        </a>
+
+        <div class="footer">
+            Made with 💖 for crafters everywhere
+        </div>
+    </div>
+</body>
+</html>
